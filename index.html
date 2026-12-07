@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#170d19">
+<title>Открытка для тебя ❤️</title>
+<style>
+:root{--bg:#170d19;--panel:#251725;--accent:#ff557d;--accent2:#ffc0ce;--ink:#fff5f7;--muted:#d8bfc9}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Georgia,"Times New Roman",serif;background:radial-gradient(ellipse at 50% 0%,#482039 0%,var(--bg) 62%);display:flex;justify-content:center;padding:24px 14px 40px}
+main{width:min(760px,100%)}
+header{text-align:center;padding:12px 8px 18px}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;color:var(--accent2);font:11px Arial,sans-serif}
+h1{font-size:clamp(32px,8vw,56px);font-weight:400;margin:12px 0 8px}
+.lead{color:var(--muted);font:14px/1.6 Arial,sans-serif}
+.card{background:linear-gradient(145deg,#ffffff10,#ffffff04);border:1px solid #ffffff20;border-radius:26px;padding:22px;box-shadow:0 24px 70px #0006;backdrop-filter:blur(8px)}
+.stage{min-height:290px;display:grid;place-items:center;position:relative;overflow:hidden;border-radius:20px;background:radial-gradient(circle,#ffffff12,transparent 65%)}
+.art{font-size:clamp(110px,30vw,190px);line-height:1;filter:drop-shadow(0 16px 18px #0007);animation:float 3.4s ease-in-out infinite;user-select:none}
+@keyframes float{0%,100%{transform:translateY(4px) rotate(-3deg)}50%{transform:translateY(-13px) rotate(3deg)}}
+.spark{position:absolute;color:var(--accent2);font-size:20px;animation:twinkle 2s infinite alternate}
+.s1{top:18%;left:17%}.s2{top:25%;right:18%;animation-delay:.7s}.s3{bottom:18%;left:25%;animation-delay:1.2s}.s4{bottom:20%;right:23%;animation-delay:.3s}
+@keyframes twinkle{from{opacity:.25;transform:scale(.7)}to{opacity:1;transform:scale(1.3)}}
+.message{text-align:center;padding:20px 8px 10px}
+.message h2{font-weight:400;font-size:clamp(27px,6vw,38px);margin:0 0 12px;color:var(--accent2)}
+.message p{white-space:pre-wrap;font:15px/1.8 Arial,sans-serif;color:#f5e5eb;margin:0 auto;max-width:560px}
+.signature{margin-top:18px;color:var(--accent2);font-style:italic;font-size:20px}
+.controls{margin-top:18px}
+.controls h3{font:12px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);margin:20px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+button,.choice{border:1px solid #ffffff25;background:#ffffff0b;color:var(--ink);border-radius:13px;padding:11px 9px;font:13px Arial,sans-serif;cursor:pointer;transition:.2s}
+button:hover,.choice:hover{border-color:var(--accent);background:#ffffff16}
+button.active,.choice.active{border-color:var(--accent);background:rgba(255,85,125,.18);background:color-mix(in srgb,var(--accent) 23%,transparent);box-shadow:0 0 0 1px var(--accent) inset}
+.choices{display:flex;gap:8px;flex-wrap:wrap}
+.choices button{flex:1;min-width:90px}
+label{display:block;color:var(--muted);font:12px Arial,sans-serif;margin:12px 0 6px}
+input,textarea{width:100%;border:1px solid #ffffff25;background:#120d16;color:white;border-radius:11px;padding:12px;font:14px Arial,sans-serif;outline:none}
+input:focus,textarea:focus{border-color:var(--accent)}
+textarea{min-height:92px;resize:vertical;line-height:1.5}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.actions button{flex:1;min-width:130px;padding:13px}
+.primary{background:var(--accent);color:#240d17;border-color:transparent;font-weight:bold}
+.note{text-align:center;color:#a98d9b;font:11px/1.5 Arial,sans-serif;margin:16px 0 0}
+.toast{min-height:18px;text-align:center;color:var(--accent2);font:12px Arial,sans-serif;margin-top:10px}
+footer{text-align:center;color:#a98d9b;font:11px Arial,sans-serif;margin:18px}
+@media(max-width:420px){.card{padding:14px}.stage{min-height:245px}.grid{gap:6px}.grid button{font-size:12px;padding:10px 5px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow">маленькое послание от сердца</div>
+<h1>Для тебя ❤️</h1>
+<div class="lead">Открытка, в которой можно оставить самые тёплые слова</div>
+</header>
+<section class="card" aria-label="Романтическая открытка">
+<div class="stage" aria-hidden="true">
+<span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><span class="spark s4">✧</span>
+<div class="art" id="art">❤️</div>
+</div>
+<div class="message">
+<h2 id="shownTitle">Ты делаешь мир прекраснее</h2>
+<p id="shownMessage">Пусть каждый твой день будет наполнен светом, нежностью и маленькими чудесами. Спасибо, что ты есть.</p>
+<div class="signature" id="shownFrom">С любовью</div>
+</div>
+</section>
+<section class="card controls" aria-label="Настройки открытки">
+<h3>Выбери символ</h3>
+<div class="grid" id="symbols">
+<button type="button" data-symbol="❤️">❤️ Сердце</button>
+<button type="button" data-symbol="💐">💐 Букет</button>
+<button type="button" data-symbol="💍">💍 Кольцо</button>
+<button type="button" data-symbol="🪐">🪐 Сатурн</button>
+<button type="button" data-symbol="⭐">⭐ Звезда</button>
+<button type="button" data-symbol="🦋">🦋 Бабочка</button>
+</div>
+<h3>Настроение</h3>
+<div class="choices" id="themes">
+<button type="button" data-theme="ruby">Рубиновое</button>
+<button type="button" data-theme="sakura">Сакура</button>
+<button type="button" data-theme="gold">Золотое</button>
+</div>
+<h3>Твои слова</h3>
+<label for="title">Заголовок</label><input id="title" maxlength="70" value="Ты делаешь мир прекраснее">
+<label for="message">Послание</label><textarea id="message" maxlength="600">Пусть каждый твой день будет наполнен светом, нежностью и маленькими чудесами. Спасибо, что ты есть.</textarea>
+<label for="from">Подпись</label><input id="from" maxlength="50" value="С любовью">
+<div class="actions">
+<button type="button" class="primary" id="share">Скопировать ссылку</button>
+<button type="button" id="copyText">Скопировать текст</button>
+<button type="button" id="reset">Сбросить</button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<p class="note">Настрой открытку и отправь ссылку — выбранные символ, цвета и текст сохранятся в ней.</p>
+</section>
+<footer>Сделано с теплом ✨</footer>
+</main>
+<script>
+"use strict";
+
+const defaults = {
+  symbol: "❤️",
+  theme: "ruby",
+  title: "Ты делаешь мир прекраснее",
+  message: "Пусть каждый твой день будет наполнен светом, нежностью и маленькими чудесами. Спасибо, что ты есть.",
+  from: "С любовью"
+};
+
+const palettes = {
+  ruby: ["#170d19", "#251725", "#ff557d", "#ffc0ce"],
+  sakura: ["#21131d", "#39202e", "#ff91b5", "#ffd4e3"],
+  gold: ["#19150d", "#302515", "#e6b84f", "#ffe5a0"]
+};
+
+const allowedSymbols = ["❤️", "💐", "💍", "🪐", "⭐", "🦋"];
+const $ = id => document.getElementById(id);
+let state = { ...defaults };
+
+function showToast(message) {
+  $("toast").textContent = message;
+}
+
+function render(syncInputs = false) {
+  $("art").textContent = state.symbol;
+  $("shownTitle").textContent = state.title || "Для тебя";
+  $("shownMessage").textContent = state.message;
+  $("shownFrom").textContent = state.from;
+
+  // Do not rewrite input values on every keystroke: this preserves the cursor.
+  if (syncInputs) {
+    $("title").value = state.title;
+    $("message").value = state.message;
+    $("from").value = state.from;
+  }
+
+  document.querySelectorAll("button[data-symbol]").forEach(button => {
+    const selected = button.dataset.symbol === state.symbol;
+    button.classList.toggle("active", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  });
+  document.querySelectorAll("button[data-theme]").forEach(button => {
+    const selected = button.dataset.theme === state.theme;
+    button.classList.toggle("active", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  });
+
+  const palette = palettes[state.theme] || palettes.ruby;
+  document.documentElement.style.setProperty("--bg", palette[0]);
+  document.documentElement.style.setProperty("--panel", palette[1]);
+  document.documentElement.style.setProperty("--accent", palette[2]);
+  document.documentElement.style.setProperty("--accent2", palette[3]);
+}
+
+function updateTextFromInputs() {
+  state.title = $("title").value.slice(0, 70);
+  state.message = $("message").value.slice(0, 600);
+  state.from = $("from").value.slice(0, 50);
+  render(false);
+}
+
+function encodeState() {
+  const bytes = new TextEncoder().encode(JSON.stringify(state));
+  let binary = "";
+  bytes.forEach(byte => { binary += String.fromCharCode(byte); });
+  const base64 = btoa(binary)
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=+$/g, "");
+  return "#card=" + base64;
+}
+
+function decodeState() {
+  const match = location.hash.match(/(?:^#|&)card=([A-Za-z0-9_-]+)/);
+  if (!match) return;
+
+  try {
+    let base64 = match[1].replace(/-/g, "+").replace(/_/g, "/");
+    base64 += "=".repeat((4 - base64.length % 4) % 4);
+
+    const binary = atob(base64);
+    const bytes = Uint8Array.from(binary, char => char.charCodeAt(0));
+    const parsed = JSON.parse(new TextDecoder().decode(bytes));
+
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return;
+
+    state = {
+      symbol: allowedSymbols.includes(parsed.symbol) ? parsed.symbol : defaults.symbol,
+      theme: Object.prototype.hasOwnProperty.call(palettes, parsed.theme) ? parsed.theme : defaults.theme,
+      title: typeof parsed.title === "string" ? parsed.title.slice(0, 70) : defaults.title,
+      message: typeof parsed.message === "string" ? parsed.message.slice(0, 600) : defaults.message,
+      from: typeof parsed.from === "string" ? parsed.from.slice(0, 50) : defaults.from
+    };
+  } catch (error) {
+    state = { ...defaults };
+  }
+}
+
+async function copyText(text) {
+  // Clipboard API works on HTTPS and in supported secure browser contexts.
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (error) {
+      // Continue to the compatibility fallback.
+    }
+  }
+
+  // Compatibility fallback for Safari and older browsers.
+  const helper = document.createElement("textarea");
+  helper.value = text;
+  helper.setAttribute("readonly", "");
+  helper.style.position = "fixed";
+  helper.style.opacity = "0";
+  helper.style.pointerEvents = "none";
+  document.body.appendChild(helper);
+  helper.select();
+  helper.setSelectionRange(0, helper.value.length);
+
+  let copied = false;
+  try {
+    copied = document.execCommand("copy");
+  } catch (error) {
+    copied = false;
+  }
+  helper.remove();
+  return copied;
+}
+
+// Delegated click handling is more reliable on mobile Safari and also
+// keeps working if the option buttons are later re-rendered or rearranged.
+document.addEventListener("click", event => {
+  const symbolButton = event.target.closest("button[data-symbol]");
+  if (symbolButton) {
+    event.preventDefault();
+    state.symbol = symbolButton.dataset.symbol;
+    render(false);
+    return;
+  }
+
+  const themeButton = event.target.closest("button[data-theme]");
+  if (themeButton) {
+    event.preventDefault();
+    state.theme = themeButton.dataset.theme;
+    render(false);
+  }
+});
+
+["title", "message", "from"].forEach(id => {
+  $(id).addEventListener("input", updateTextFromInputs);
+});
+
+$("share").addEventListener("click", async () => {
+  updateTextFromInputs();
+  const url = location.href.split("#")[0] + encodeState();
+  const copied = await copyText(url);
+  showToast(copied
+    ? "Ссылка скопирована — отправь её близкому человеку ❤️"
+    : "Не удалось скопировать автоматически. Скопируй ссылку из адресной строки: " + url);
+});
+
+$("copyText").addEventListener("click", async () => {
+  updateTextFromInputs();
+  const text = [state.title, state.message, state.from].filter(Boolean).join("\n\n");
+  const copied = await copyText(text);
+  showToast(copied
+    ? "Текст открытки скопирован ❤️"
+    : "Автоматическое копирование недоступно. Выдели и скопируй текст: " + text);
+});
+
+$("reset").addEventListener("click", () => {
+  state = { ...defaults };
+  history.replaceState(null, "", location.pathname + location.search);
+  render(true);
+  showToast("Открытка сброшена");
+});
+
+decodeState();
+render(true);
+</script>
+</body>
+</html>
